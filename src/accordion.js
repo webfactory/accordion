@@ -145,40 +145,39 @@ class wfaccordionGroup {
 
     events() {
 
-        // Enable keyboard support
+        // Only handle this group's triggers. Panels can contain inputs and nested groups.
         this.group.addEventListener('keydown', (event) => {
-            const target = event.target;
-            const key = event.which.toString();
-
-            // 33 = Page Up, 34 = Page Down
-            const ctrlModifier = (event.ctrlKey && key.match(/33|34/));
-
-            // Support up / down arrows as well as Ctrl + Page Up / Page Down keys
-            // 38 = Up, 40 = Down
-            if (key.match(/38|40/) || ctrlModifier) {
-                const index = this.accordionTrigger.indexOf(target);
-                const direction = (key.match(/34|40/)) ? 1 : -1;
-                const length = this.accordionTrigger.length;
-                const newIndex = (index + length + direction) % length;
-
-                this.accordionTrigger[newIndex].focus();
-
-                event.preventDefault();
-            } else if (key.match(/35|36/)) {
-                // Support End and Home keys
-                // 35 = End, 36 = Home
-                switch (key) {
-                    // Focus the first accordion
-                    case '36':
-                        this.accordionTrigger[0].focus();
-                        break;
-                    // Focus the last accordion
-                    case '35':
-                        this.accordionTrigger[this.accordionTrigger.length - 1].focus();
-                        break;
-                }
-                event.preventDefault();
+            if (event.defaultPrevented || event.isComposing || event.altKey || event.metaKey || event.shiftKey) {
+                return;
             }
+
+            const triggers = this.accordionTrigger;
+            const index = triggers.indexOf(event.target);
+            if (index === -1) return;
+
+            const key = event.ctrlKey ? `Control+${event.key}` : event.key;
+            let nextIndex;
+            switch (key) {
+                case 'ArrowUp':
+                case 'Control+PageUp':
+                    nextIndex = (index + triggers.length - 1) % triggers.length;
+                    break;
+                case 'ArrowDown':
+                case 'Control+PageDown':
+                    nextIndex = (index + 1) % triggers.length;
+                    break;
+                case 'Home':
+                    nextIndex = 0;
+                    break;
+                case 'End':
+                    nextIndex = triggers.length - 1;
+                    break;
+                default:
+                    return;
+            }
+
+            event.preventDefault();
+            triggers[nextIndex].focus();
         });
     }
 }

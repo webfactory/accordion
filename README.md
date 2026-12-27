@@ -65,8 +65,8 @@ disableHashUpdate | boolean | false | Disables the automated hash update when tr
 
 ### Keyboard support:
 - All interactive elements observe normal tab ⇥ order (accordion triggers are focussable, open panels allow focussing of links inside themselves)
-- Once an accordion receives focus, you can cycle through all accordions on the page with the arrow keys ↑↓
-- You can navigate to the first or last accordion on the page with Page Up ↖ or Page Down ↘ respectively.
+- On an accordion trigger, use ↑ and ↓ or Ctrl + Page Up and Ctrl + Page Down to cycle through triggers in the same group.
+- Home and End move focus to the first and last trigger in that group. Controls inside a panel keep their usual keyboard behaviour.
 - Accordion triggers support Space and Enter ↵ keys for toggling of accordions.
 
 ## Credits, Copyright and License
